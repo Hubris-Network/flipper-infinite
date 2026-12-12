@@ -121,15 +121,24 @@ function ioIn(request, length) {
     { requestType: "class", recipient: "interface", request: request, value: 0, index: 0 }, length);
 }
 
-function ioOut(request, value, data) {
-  return device.controlTransferOut(
+async function ioOut(request, value, data) {
+  const r = await device.controlTransferOut(
     { requestType: "class", recipient: "interface", request: request, value: value, index: 0 }, data);
+  if (r.status !== "ok") throw new Error("control transfer " + r.status);
+  return r;
 }
 
 async function getStatus() {
   const r = await ioIn(DFU_GETSTATUS, 6);
-  const d = new Uint8Array(r.data.buffer);
-  const st = { status: d[0], poll: d[1] | (d[2] << 8) | (d[3] << 16), state: d[4] };
+  if (r.status !== "ok") throw new Error("GETSTATUS transfer " + r.status);
+  // r.data is a DataView that may be a slice of a larger ArrayBuffer -
+  // read through the view, never the raw buffer
+  const d = r.data;
+  const st = {
+    status: d.getUint8(0),
+    poll: d.getUint8(1) | (d.getUint8(2) << 8) | (d.getUint8(3) << 16),
+    state: d.getUint8(4),
+  };
   lastState = st.state;
   return st;
 }
@@ -143,7 +152,7 @@ async function waitIdle(timeoutMs) {
   const max = timeoutMs || 15000;
   while (performance.now() - t0 < max) {
     const s = await getStatus();
-    if (s.status !== 0) throw new Error("DFU status " + s.status + " (state " + s.state + ")");
+    if (s.status !== 0) throw new Error("DFU bStatus " + s.status + " (bState " + s.state + ", poll " + s.poll + ")");
     if (s.state === 2 || s.state === 5) return s;
     await sleep(Math.min(500, Math.max(10, s.poll)));
   }
