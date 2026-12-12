@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.0.2-c6ff00?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-1.0.3-c6ff00?style=flat-square">
   <img alt="api" src="https://img.shields.io/badge/API-88.34-c6ff00?style=flat-square">
   <img alt="licence" src="https://img.shields.io/badge/licence-GPLv3-c6ff00?style=flat-square">
   <img alt="target" src="https://img.shields.io/badge/target-f7-333?style=flat-square">
@@ -64,7 +64,7 @@ bitmaps and its real typeface:
 
 ## Install
 
-1. Download `flipper-z-f7-update-1.0.2.tgz` from [Releases](../../releases)
+1. Download `flipper-z-f7-update-1.0.3.tgz` from [Releases](../../releases)
 2. Insert the microSD card
 3. Open **qFlipper** → *Install from file*
 4. Select the `.tgz` and confirm
@@ -77,7 +77,7 @@ bitmaps and its real typeface:
 
 | | |
 |---|---|
-| Version | 1.0.2 |
+| Version | 1.0.3 |
 | Target | f7 (Flipper Zero) |
 | API | 88.34 |
 | Image size | 872,356 bytes |
