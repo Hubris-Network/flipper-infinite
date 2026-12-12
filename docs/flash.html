@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Flasher — Flipper Infinite</title>
+<meta name="description" content="Flash the latest Flipper Infinite release straight from the browser over USB.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="index.html">FLIPPER<span class="accent">∞</span>INFINITE</a>
+  <nav>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#screens">Screens</a>
+    <a href="flash.html">Flash</a>
+    <a href="https://github.com/Hubris-Network/flipper-infinite">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1 class="wordmark">WEB FLASHER</h1>
+    <p class="tagline">Pulls the newest <code>.dfu</code> from GitHub releases and writes it over USB.</p>
+  </section>
+
+  <section class="flasher">
+    <div class="flash-panel">
+      <div id="release-meta" class="release-meta">Loading release…</div>
+
+      <div class="flash-actions">
+        <button id="connect-btn" class="btn" disabled>Connect device</button>
+        <button id="flash-btn" class="btn primary" disabled>Flash</button>
+      </div>
+
+      <div id="status" class="status">Preparing…</div>
+
+      <div id="log" class="log" aria-live="polite"></div>
+    </div>
+
+    <aside class="flash-notes">
+      <h2><span class="accent">//</span> Before you flash</h2>
+      <ol>
+        <li>Enter DFU: hold <strong>Left + Back + OK</strong>, plug USB in, keep holding ~2 s, release Left and Back.</li>
+        <li>The screen stays <strong>dark</strong> in DFU — that's correct.</li>
+        <li>Click <em>Connect device</em>, pick the device, then <em>Flash</em>.</li>
+      </ol>
+      <p class="warn">
+        <strong>Chrome, Edge or Opera only.</strong> Safari and Firefox do not support WebUSB.
+        The image is checked against the flash map before writing: anything above
+        <code>880,640 bytes</code> or overlapping the radio region at
+        <code>0x080D7000</code> is refused.
+      </p>
+      <p class="dim">
+        This writes directly to flash. If anything interrupts it, recover with
+        <strong>qFlipper</strong> — it remains the safer option.
+      </p>
+    </aside>
+  </section>
+</main>
+
+<footer>
+  <span>FLIPPER INFINITE v1.0.0</span>
+  <span class="dim">GPLv3 · API 88.34 · 128×64 · 1-bit</span>
+</footer>
+
+<script src="flasher.js"></script>
+</body>
+</html>
