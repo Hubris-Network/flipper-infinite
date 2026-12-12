@@ -98,7 +98,7 @@ a:hover { color: var(--accent); }
   background: var(--panel);
   padding: 8px;
 }
-.screen-frame video { width: 100%; display: block; }
+.screen-frame video { width: 100%; display: block; background: #000; }
 
 .caption {
   max-width: 640px;
@@ -196,4 +196,8 @@ footer {
   .nav nav { gap: 12px; font-size: 12px; }
   .nav nav a:not(.gh) { display: none; }
   body { font-size: 14px; }
+}
+
+@media (min-width: 900px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
 }
