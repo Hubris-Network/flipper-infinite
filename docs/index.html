@@ -27,10 +27,6 @@
 <main id="top">
 
   <section class="hero">
-    <figure class="device-figure">
-      <img id="lcd" class="device-photo" src="assets/device-menu.png" alt="Flipper Zero running Flipper Infinite">
-      <figcaption>Device photo: Maciej &#321;utczyk &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></figcaption>
-    </figure>
     <h1 class="wordmark">FLIPPER INFINITE</h1>
     <p class="tagline">A custom firmware for the Flipper Zero. Unlocked, restyled, rebuilt.</p>
     <div class="cta">
@@ -162,32 +158,11 @@
 
 <footer>
   <span>FLIPPER INFINITE v1.0.0</span>
+  <a class="powered" href="https://hubrisnetwork.com">
+    <span class="powered-dot"></span> Powered by Hubris Network
+  </a>
   <span class="dim">GPLv3 · API 88.34 · 128×64 · 1-bit</span>
 </footer>
 
-<script>
-(() => {
-  const screens = [
-    "assets/device-boot.png",
-    "assets/device-menu.png",
-    "assets/device-subghz.png",
-    "assets/device-nfc.png"
-  ];
-  screens.forEach(s => { const i = new Image(); i.src = s; });
-
-  const lcd = document.getElementById("lcd");
-  if (!lcd) return;
-
-  let i = 1;
-  setInterval(() => {
-    i = (i + 1) % screens.length;
-    lcd.classList.add("switch");
-    setTimeout(() => {
-      lcd.src = screens[i];
-      lcd.classList.remove("switch");
-    }, 180);
-  }, 2600);
-})();
-</script>
 </body>
 </html>

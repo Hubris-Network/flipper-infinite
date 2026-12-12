@@ -477,3 +477,28 @@ footer {
   color: var(--dim);
   letter-spacing: .04em;
 }
+/* ---------- powered-by badge ---------- */
+footer { align-items: center; }
+.powered {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  letter-spacing: .06em;
+  color: var(--fg);
+  background: #101010;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.powered:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #131500;
+}
+.powered-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
