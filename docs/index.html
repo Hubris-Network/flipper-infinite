@@ -27,8 +27,26 @@
 <main id="top">
 
   <section class="hero">
-    <img class="banner" src="assets/banner-1280x640.png"
-         alt="Flipper Infinite — custom firmware for Flipper Zero">
+    <div class="stage">
+      <div class="device">
+        <span class="led"></span>
+        <div class="bezel">
+          <div class="lcd-wrap">
+            <img id="lcd" src="assets/screen-menu.png" alt="Flipper Infinite UI">
+          </div>
+        </div>
+        <div class="pad">
+          <span class="dir up">▲</span>
+          <span class="dir down">▼</span>
+          <span class="dir left">◀</span>
+          <span class="dir right">▶</span>
+          <span class="ok"></span>
+        </div>
+        <div class="back"><span>◀</span></div>
+      </div>
+    </div>
+
+    <h1 class="wordmark">FLIPPER INFINITE</h1>
     <p class="tagline">A custom firmware for the Flipper Zero. Unlocked, restyled, rebuilt.</p>
     <div class="cta">
       <a class="btn primary" href="#install">Download v1.0.0</a>
@@ -174,5 +192,29 @@
   <span class="dim">GPLv3 · API 88.34 · 128×64 · 1-bit</span>
 </footer>
 
+<script>
+(() => {
+  const screens = [
+    "assets/screen-boot.png",
+    "assets/screen-menu.png",
+    "assets/screen-subghz.png",
+    "assets/screen-nfc.png"
+  ];
+  screens.forEach(s => { const i = new Image(); i.src = s; });
+
+  const lcd = document.getElementById("lcd");
+  if (!lcd) return;
+
+  let i = 1;
+  setInterval(() => {
+    i = (i + 1) % screens.length;
+    lcd.classList.add("switch");
+    setTimeout(() => {
+      lcd.src = screens[i];
+      lcd.classList.remove("switch");
+    }, 180);
+  }, 2600);
+})();
+</script>
 </body>
 </html>
