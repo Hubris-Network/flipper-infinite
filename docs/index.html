@@ -27,32 +27,10 @@
 <main id="top">
 
   <section class="hero">
-    <div class="stage">
-      <div class="device">
-        <div class="gpio"></div>
-        <span class="led"></span>
-        <div class="bezel">
-          <div class="lcd-wrap">
-            <img id="lcd" src="assets/screen-menu.png" alt="Flipper Infinite UI">
-          </div>
-        </div>
-        <div class="controls">
-          <button class="back" aria-label="Back"></button>
-          <div class="pad">
-            <span class="dir up"></span>
-            <span class="dir down"></span>
-            <span class="dir left"></span>
-            <span class="dir right"></span>
-            <span class="ok"></span>
-          </div>
-        </div>
-        <span class="screw tl"></span>
-        <span class="screw tr"></span>
-        <span class="screw bl"></span>
-        <span class="screw br"></span>
-      </div>
-    </div>
-
+    <figure class="device-figure">
+      <img id="lcd" class="device-photo" src="assets/device-menu.png" alt="Flipper Zero running Flipper Infinite">
+      <figcaption>Device photo: Maciej &#321;utczyk &middot; <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></figcaption>
+    </figure>
     <h1 class="wordmark">FLIPPER INFINITE</h1>
     <p class="tagline">A custom firmware for the Flipper Zero. Unlocked, restyled, rebuilt.</p>
     <div class="cta">
@@ -190,10 +168,10 @@
 <script>
 (() => {
   const screens = [
-    "assets/screen-boot.png",
-    "assets/screen-menu.png",
-    "assets/screen-subghz.png",
-    "assets/screen-nfc.png"
+    "assets/device-boot.png",
+    "assets/device-menu.png",
+    "assets/device-subghz.png",
+    "assets/device-nfc.png"
   ];
   screens.forEach(s => { const i = new Image(); i.src = s; });
 
