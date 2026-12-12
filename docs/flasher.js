@@ -129,18 +129,32 @@ async function ioOut(request, value, data) {
   return r;
 }
 
+let statusDumps = 0;
+
+function hex(d) {
+  let s = "";
+  for (let i = 0; i < d.byteLength; i++) s += d.getUint8(i).toString(16).padStart(2, "0") + " ";
+  return s.trim() || "(empty)";
+}
+
 async function getStatus() {
   const r = await ioIn(DFU_GETSTATUS, 6);
   if (r.status !== "ok") throw new Error("GETSTATUS transfer " + r.status);
-  // r.data is a DataView that may be a slice of a larger ArrayBuffer -
-  // read through the view, never the raw buffer
   const d = r.data;
   const st = {
-    status: d.getUint8(0),
-    poll: d.getUint8(1) | (d.getUint8(2) << 8) | (d.getUint8(3) << 16),
-    state: d.getUint8(4),
+    len: d.byteLength,
+    status: d.byteLength > 0 ? d.getUint8(0) : -1,
+    poll: d.byteLength > 3 ? (d.getUint8(1) | (d.getUint8(2) << 8) | (d.getUint8(3) << 16)) : 0,
+    state: d.byteLength > 4 ? d.getUint8(4) : -1,
   };
   lastState = st.state;
+  // dump the first few and anything that is not a legal DFU state
+  if (statusDumps < 6 || st.state > 10 || st.state < 0) {
+    if (statusDumps < 40) {
+      log("GETSTATUS [" + st.len + "B] " + hex(d) + "  -> bStatus=" + st.status + " bState=" + st.state + " poll=" + st.poll);
+      statusDumps++;
+    }
+  }
   return st;
 }
 
