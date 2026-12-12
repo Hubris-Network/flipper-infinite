@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner-1280x640.png" alt="Flipper Infinite" width="100%">
+  <img src="media/banner.png" alt="Flipper Infinite" width="100%">
 </p>
 
 <h1 align="center">Flipper Infinite</h1>
@@ -14,6 +14,23 @@
   <img alt="licence" src="https://img.shields.io/badge/licence-GPLv3-c6ff00?style=flat-square">
   <img alt="target" src="https://img.shields.io/badge/target-f7-333?style=flat-square">
 </p>
+
+---
+
+## Demo
+
+<p align="center">
+  <img src="media/demo.gif" alt="Flipper Infinite — boot, main menu, Sub-GHz analyzer, NFC" width="640">
+</p>
+
+<p align="center">
+  <a href="https://flipperinfinite.hubrisnetwork.com/assets/demo.mp4">Full 15-second version (MP4)</a>
+  &nbsp;·&nbsp;
+  <a href="https://flipperinfinite.hubrisnetwork.com">flipperinfinite.hubrisnetwork.com</a>
+</p>
+
+Every frame is rendered from the firmware's own 128×64 bitmaps and its real
+typeface — nothing is mocked up.
 
 ---
 
@@ -36,14 +53,14 @@ project's own visual identity.
 
 | Boot | Main menu | Sub-GHz | NFC |
 |---|---|---|---|
-| ![boot](docs/assets/screen-boot.png) | ![menu](docs/assets/screen-menu.png) | ![subghz](docs/assets/screen-subghz.png) | ![nfc](docs/assets/screen-nfc.png) |
+| ![boot](media/screen-boot.png) | ![menu](media/screen-menu.png) | ![subghz](media/screen-subghz.png) | ![nfc](media/screen-nfc.png) |
 
 ## Demo
 
 A 15 second motion piece, rendered directly from the firmware's own 128×64
 bitmaps and its real typeface:
 
-[`docs/assets/demo.mp4`](docs/assets/demo.mp4) · [`docs/assets/demo.webm`](docs/assets/demo.webm)
+[`media/demo.mp4`](media/demo.mp4) · [`media/demo.webm`](media/demo.webm)
 
 ## Install
 
@@ -69,8 +86,10 @@ bitmaps and its real typeface:
 
 ## Website
 
-The project page lives in [`docs/`](docs/) and is served by GitHub Pages.
-Enable it under **Settings → Pages → Deploy from branch → `main` / `/docs`**.
+**https://flipperinfinite.hubrisnetwork.com**
+
+The site source and deployment configuration are intentionally not part of this
+repository.
 
 ## Licence
 

@@ -4,3 +4,6 @@
 node_modules/
 Thumbs.db
 .DS_Store
+# site source + deployment config stay out of the public repo
+docs/
+deploy/
