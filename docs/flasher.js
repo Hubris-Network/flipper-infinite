@@ -28,6 +28,7 @@ const DFU_DNLOAD = 1;
 const DFU_GETSTATUS = 3;
 const DFU_CLRSTATUS = 4;
 const DFU_DETACH = 0;
+const DFU_ABORT = 6;
 
 function log(msg, cls) {
   const line = document.createElement("div");
@@ -150,10 +151,25 @@ async function clearStatus() {
 async function waitIdle(timeoutMs) {
   const t0 = performance.now();
   const max = timeoutMs || 15000;
+  let aborts = 0;
   while (performance.now() - t0 < max) {
     const s = await getStatus();
-    if (s.status !== 0) throw new Error("DFU bStatus " + s.status + " (bState " + s.state + ", poll " + s.poll + ")");
-    if (s.state === 2 || s.state === 5) return s;
+    if (s.state === 2) return s;                       // dfuIDLE
+    if (s.state === 5) return s;                       // dfuDNLOAD_IDLE
+    if (s.state === 10) {                              // dfuERROR -> clear and retry
+      log("dfuERROR (bStatus " + s.status + ") - clearing");
+      await clearStatus();
+      await sleep(40);
+      continue;
+    }
+    if (s.state === 9) {                               // dfuUPLOAD_IDLE -> abort back to dfuIDLE
+      if (aborts++ < 3) {
+        log("device in upload-idle - aborting to dfuIDLE");
+        try { await ioOut(DFU_ABORT, 0); } catch (e) { /* ignore */ }
+        await sleep(40);
+        continue;
+      }
+    }
     await sleep(Math.min(500, Math.max(10, s.poll)));
   }
   throw new Error("timeout waiting for idle (last state " + lastState + ")");
