@@ -63,7 +63,22 @@ async function loadRelease() {
       return;
     }
 
-    const buf = await (await fetch(asset.browser_download_url)).arrayBuffer();
+    // GitHub release assets are served from github.com / objects.githubusercontent.com
+    // without CORS headers, so a direct fetch is blocked by the browser. Try the
+    // release URL first, then fall back to the same-origin mirror.
+    let buf = null;
+    try {
+      const r2 = await fetch(asset.browser_download_url);
+      if (!r2.ok) throw new Error("HTTP " + r2.status);
+      buf = await r2.arrayBuffer();
+      log("downloaded from GitHub release");
+    } catch (e) {
+      log("GitHub asset blocked (CORS) — using site mirror", "bad");
+      const r3 = await fetch("assets/firmware.dfu", { cache: "no-store" });
+      if (!r3.ok) throw new Error("mirror unavailable: HTTP " + r3.status);
+      buf = await r3.arrayBuffer();
+      log("downloaded from site mirror");
+    }
     dfuImage = parseDfu(new Uint8Array(buf));
     log(`release ${release.tag_name}: ${asset.name}, ${asset.size} bytes`);
     log(`image: ${dfuImage.size} bytes @ 0x${dfuImage.address.toString(16)}`);
