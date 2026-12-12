@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipper Infinite — custom firmware for Flipper Zero</title>
+<meta name="description" content="Flipper Infinite: a custom firmware for the Flipper Zero. Unlocked Sub-GHz, NFC, RFID, IR and more. GPLv3, API 88.34.">
+<meta property="og:title" content="Flipper Infinite">
+<meta property="og:description" content="Custom firmware for the Flipper Zero. Unlocked and restyled.">
+<meta property="og:image" content="assets/banner-1280x640.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top">FLIPPER<span class="accent">∞</span>INFINITE</a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#screens">Screens</a>
+    <a href="#install">Install</a>
+    <a href="#licence">Licence</a>
+    <a class="gh" href="https://github.com/">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <img class="banner" src="assets/banner-1280x640.png"
+         alt="Flipper Infinite — custom firmware for Flipper Zero">
+    <p class="tagline">A custom firmware for the Flipper Zero. Unlocked, restyled, rebuilt.</p>
+    <div class="cta">
+      <a class="btn primary" href="#install">Download v1.0.0</a>
+      <a class="btn" href="#features">What's inside</a>
+    </div>
+  </section>
+
+  <section class="video-block">
+    <div class="screen-frame">
+      <video autoplay muted loop playsinline poster="assets/banner-1280x640.png">
+        <source src="assets/demo.webm" type="video/webm">
+        <source src="assets/demo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="caption">Boot → main menu → Sub-GHz analyzer → NFC read. Rendered from the
+      firmware's own 128×64 bitmaps.</p>
+  </section>
+
+  <section id="features" class="features">
+    <h2><span class="accent">//</span> What it unlocks</h2>
+    <div class="grid">
+
+      <article class="card">
+        <h3>Sub-GHz</h3>
+        <ul>
+          <li>Regional TX restrictions removed</li>
+          <li>Extended 300–928 MHz range</li>
+          <li>Rolling codes: save &amp; send</li>
+          <li>External CC1101 module support</li>
+          <li>New frequency analyzer</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>NFC / RFID</h3>
+        <ul>
+          <li>Extended MIFARE Classic dictionary</li>
+          <li>EMV protocol + parser</li>
+          <li>Custom-UID MIFARE creation</li>
+          <li>LFRFID &amp; iButton fuzzers</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Infrared</h3>
+        <ul>
+          <li>Full TV universal remote</li>
+          <li>Projectors, fans, A/C, soundbars</li>
+          <li>RCA protocol, external IR modules</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Quality of life</h3>
+        <ul>
+          <li>Custom device name</li>
+          <li>BadKB — BadUSB over Bluetooth</li>
+          <li>Desktop clock, battery styles</li>
+          <li>PIN lock, extra games</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Visual identity</h3>
+        <ul>
+          <li>Custom status-bar &amp; menu icons</li>
+          <li>Animated main-menu tiles</li>
+          <li><em>Infinite Sans</em>, a hand-drawn 1-bit font</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Engineering</h3>
+        <ul>
+          <li>Fits below the C2 radio boundary</li>
+          <li>8,252 bytes of headroom</li>
+          <li>Verified update packages</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="screens" class="screens">
+    <h2><span class="accent">//</span> Every pixel accounted for</h2>
+    <div class="shots">
+      <figure><img src="assets/screen-boot.png" alt="Boot splash"><figcaption>Boot</figcaption></figure>
+      <figure><img src="assets/screen-menu.png" alt="Main menu"><figcaption>Main menu</figcaption></figure>
+      <figure><img src="assets/screen-subghz.png" alt="Sub-GHz analyzer"><figcaption>Sub-GHz</figcaption></figure>
+      <figure><img src="assets/screen-nfc.png" alt="NFC read"><figcaption>NFC</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="specs">
+    <h2><span class="accent">//</span> Build facts</h2>
+    <table>
+      <tr><th>Version</th><td>1.0.0</td></tr>
+      <tr><th>Target</th><td>f7 — Flipper Zero</td></tr>
+      <tr><th>API</th><td>88.34</td></tr>
+      <tr><th>Image size</th><td>872,356 bytes</td></tr>
+      <tr><th>C2 boundary</th><td>880,640 bytes <span class="dim">(0x080D7000)</span></td></tr>
+      <tr><th>Headroom</th><td><span class="accent">8,252 bytes</span></td></tr>
+      <tr><th>Licence</th><td>GPLv3</td></tr>
+    </table>
+  </section>
+
+  <section id="install" class="install">
+    <h2><span class="accent">//</span> Install</h2>
+    <ol>
+      <li>Download <code>flipper-z-f7-update-1.0.0.tgz</code></li>
+      <li>Insert the microSD card into the Flipper</li>
+      <li>Open <strong>qFlipper</strong> → <em>Install from file</em></li>
+      <li>Select the <code>.tgz</code> and confirm</li>
+      <li>The device flashes, verifies and reboots</li>
+    </ol>
+    <p class="warn">
+      Do not flash images larger than 880,640 bytes. The image must stay below the
+      radio core region at <code>0x080D7000</code>, or the device will need SWD recovery.
+    </p>
+  </section>
+
+  <section id="licence" class="licence">
+    <h2><span class="accent">//</span> Licence</h2>
+    <p>
+      Flipper Infinite derives from the GPLv3 Flipper Zero ecosystem and is distributed
+      under the <strong>GNU GPLv3</strong>. Copyright notices in individual source files
+      are retained. Redistributing a build requires making the corresponding source
+      available.
+    </p>
+    <p>
+      <em>Infinite Sans</em> and the icon set are original work by this project.
+    </p>
+    <p class="dim">
+      Sub-GHz transmission outside your region's permitted bands is illegal in most
+      jurisdictions. The restriction is lifted in this build; using it is your responsibility.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <span>FLIPPER INFINITE v1.0.0</span>
+  <span class="dim">GPLv3 · API 88.34 · 128×64 · 1-bit</span>
+</footer>
+
+</body>
+</html>

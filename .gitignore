@@ -1,0 +1,6 @@
+# build junk
+*.tmp
+*.log
+node_modules/
+Thumbs.db
+.DS_Store
